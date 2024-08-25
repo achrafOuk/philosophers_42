@@ -18,5 +18,5 @@ void	ft_usleep(long usec)
 
 	gettimeofday(&start, NULL);
 	while (get_current_time(start) < usec)
-		usleep(100);
+		usleep(500);
 }

@@ -42,7 +42,7 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 	data->number_of_meals_to_eat = -1;
 	if (argc == 6)
 	{
-		return (is_valid_input(argv[5], MEALS_COUNT,
+		return (!is_valid_input(argv[5], MEALS_COUNT,
 				&data->number_of_meals_to_eat, 0));
 	}
 	return (SUCCESS);

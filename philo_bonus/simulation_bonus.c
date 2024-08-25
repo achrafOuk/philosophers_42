@@ -17,11 +17,11 @@ void	*routine(void *arg)
 	t_philosopher	*philo;
 
 	philo = (t_philosopher *)arg;
+	if (philo->philo_index % 2 == 0)
+		ft_usleep(philo->data->time_to_eat / 2);
 	while (1)
 	{
 		eating(philo);
-		if (philo->number_of_meals >= philo->data->number_of_meals_to_eat)
-			exit(0);
 		sleeping(philo);
 		thinking(philo);
 	}
