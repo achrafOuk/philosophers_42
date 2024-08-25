@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 15:54:56 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/22 17:10:41 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/08/25 11:22:52 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	wait_for_processes(t_philosopher *philos, t_data *data)
 
 	while (waitpid(-1, &status, 0) != -1)
 	{
-		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL)
+		if (WEXITSTATUS(status) == SIGKILL)
 		{
 			kill_all_process(philos, data->number_of_philos - 1);
 			close_semaphores(data);
