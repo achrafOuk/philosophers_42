@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 		return (ft_error(NO_TIME_ACCESS_ERR), free_program_mutex(&data), TRUE);
 	philos = malloc(sizeof(t_philosopher) * data.number_of_philos);
 	if (!philos)
-		return (free_resource(&data, philos, TRUE));
+		return (free_program_mutex(&data), EXIT_FAILURE);
 	if (!create_philosophers(philos, &data))
 		return (free_resource(&data, philos, TRUE));
 	free_resource(&data, philos, FALSE);

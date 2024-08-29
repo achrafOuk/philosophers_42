@@ -43,6 +43,5 @@ void	print_action(t_philosopher *philo, t_action action)
 	action_msg = get_action_msg(action);
 	pthread_mutex_lock(&data->print_lock);
 	print_message(action_msg, current_time, philo->philo_index);
-	if (action != DIE)
-		pthread_mutex_unlock(&data->print_lock);
+	pthread_mutex_unlock(&data->print_lock);
 }
