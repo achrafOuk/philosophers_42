@@ -46,6 +46,7 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 	}
 	else
 		data->number_of_meals_to_eat = -1;
+	data->is_sim_end = 0;
 	pthread_mutex_init(&data->sim_state_lock, NULL);
 	pthread_mutex_init(&data->print_lock, NULL);
 	return (0);

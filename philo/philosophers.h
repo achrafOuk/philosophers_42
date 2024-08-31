@@ -94,5 +94,6 @@ int			ft_atoi(const char *str);
 void		ft_error(char *s);
 void		free_program_mutex(t_data *data);
 int			take_fork(t_philosopher *philo, t_data *data);
+void 		put_forks(t_philosopher *philo, int put_right, int put_left);
 
 #endif

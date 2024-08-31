@@ -20,12 +20,12 @@ int	eating(t_philosopher *philo)
 	if (take_fork(philo, data))
 		return (1);
 	if (get_sim_state(data))
-		return (1);
+        return (put_forks(philo, 1, 1), 1);
 	pthread_mutex_lock(&philo->last_meal_lock);
 	philo->last_meal = get_current_time(data->start);
 	pthread_mutex_unlock(&philo->last_meal_lock);
 	if (get_sim_state(data))
-		return (1);
+        return (put_forks(philo, 1, 1), 1);
 	pthread_mutex_lock(&philo->meal_count_lock);
 	philo->number_of_meals++;
 	pthread_mutex_unlock(&philo->meal_count_lock);

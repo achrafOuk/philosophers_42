@@ -23,6 +23,7 @@ int	free_resource(t_data *data, t_philosopher *philos, int is_error)
 	int	i;
 
 	i = 0;
+	free_program_mutex(data);
 	while (i < data->number_of_philos)
 	{
 		pthread_mutex_destroy(&philos[i].fork);
@@ -32,7 +33,6 @@ int	free_resource(t_data *data, t_philosopher *philos, int is_error)
 			break ;
 		i++;
 	}
-	free_program_mutex(data);
 	free(philos);
 	if (is_error)
 		return (perror(NULL), EXIT_FAILURE);
