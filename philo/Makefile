@@ -11,7 +11,7 @@
 # **************************************************************************** #
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g #-fsanitize=thread -g
+CFLAGS = -Wall -Wextra -Werror 
 
 FILES = atoi.c forks.c free_resources.c ft_error.c ft_usleep.c get_current_time.c get_sim_state.c main.c monitor.c parse_and_init.c philos.c print_action.c routine.c
 
