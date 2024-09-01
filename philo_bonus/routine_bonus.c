@@ -39,8 +39,6 @@ int	sleeping(t_philosopher *philo)
 	t_data	*data;
 
 	data = philo->data;
-	if (philo->number_of_meals == data->number_of_meals_to_eat)
-		(printf("sleep\n"), exit(0));
 	print_action(philo, SLEEP);
 	ft_usleep(data->time_to_sleep);
 	return (0);
@@ -51,8 +49,6 @@ int	thinking(t_philosopher *philo)
 	t_data	*data;
 
 	data = philo->data;
-	if (philo->number_of_meals == data->number_of_meals_to_eat)
-		(printf("think\n"), exit(0));
 	print_action(philo, THINK);
 	return (0);
 }
