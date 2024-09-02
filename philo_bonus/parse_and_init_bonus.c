@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_and_init_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/06 14:57:44 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/22 16:48:14 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/09/02 13:18:33 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 	}
 	if (!is_valid_input(argv[1], PHILOS_NUMBER, &data->number_of_philos, 0))
 		return (ERROR);
+	if (data->number_of_philos >= 2000)
+		return (ft_error(PHILO_LIMIT), ERROR);
 	if (!is_valid_input(argv[2], DIE_TIME, &data->time_to_die, 0))
 		return (ERROR);
 	if (!is_valid_input(argv[3], EAT_TIME, &data->time_to_eat, 0))

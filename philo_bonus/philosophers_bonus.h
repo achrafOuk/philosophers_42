@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/22 17:11:18 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/22 17:18:07 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/09/02 13:18:11 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ time_to_eat time_to_sleep [optional:meals_to_eat]\n"
 # define ERR_MALLOC "error: Could not allocate memory.\n"
 # define ERR_SEM_CREATE "error: Could not create the semaphore\n"
 # define NO_RESOURCE "error: No resource to create the process\n"
+# define PHILO_LIMIT "you pass the limit of the number of philos\n"
 
 typedef enum e_bool
 {

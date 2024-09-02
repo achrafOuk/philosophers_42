@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/05 15:26:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/25 11:28:38 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/09/02 13:23:14 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	main(int argc, char **argv)
 	create_philosophers(philos, &data);
 	if (init_semaphores(&data, philos))
 		return (free(philos), EXIT_FAILURE);
-	if (!start_simulation(philos))
+	if (start_simulation(philos))
 		return (free(philos), close_semaphores(&data), EXIT_FAILURE);
 	return (free(philos), close_semaphores(&data), EXIT_SUCCESS);
 }
