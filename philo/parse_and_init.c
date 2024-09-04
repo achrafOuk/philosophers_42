@@ -39,13 +39,12 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 		return (ERROR);
 	if (is_valid_input(argv[4], &data->time_to_sleep, 0) == FALSE)
 		return (ERROR);
+	data->number_of_meals_to_eat = -1;
 	if (argc == 6)
 	{
 		if (is_valid_input(argv[5], &data->number_of_meals_to_eat, 0) == FALSE)
 			return (ERROR);
 	}
-	else
-		data->number_of_meals_to_eat = -1;
 	data->is_sim_end = 0;
 	pthread_mutex_init(&data->sim_state_lock, NULL);
 	pthread_mutex_init(&data->print_lock, NULL);

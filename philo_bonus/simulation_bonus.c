@@ -51,16 +51,15 @@ void	*monitor(void *arg)
 	return (NULL);
 }
 
-void	kill_all_process(t_philosopher *philos, int n)
+void	kill_all_process(t_philosopher *philos)
 {
-	if (n < 0)
-		return ;
-	if (n == 0)
-		kill(philos[n].pid, SIGKILL);
-	else
+	int	i;
+
+	i = 0;
+	while (i < philos->data->number_of_philos)
 	{
-		kill(philos[n].pid, SIGKILL);
-		kill_all_process(philos, n - 1);
+		kill(philos[i].pid, SIGKILL);
+		i++;
 	}
 }
 
@@ -75,7 +74,7 @@ int	wait_for_processes(t_philosopher *philos, t_data *data)
 		waitpid(-1, &status, 0);
 		if (WEXITSTATUS(status) == SIGKILL)
 		{
-			kill_all_process(philos, data->number_of_philos - 1);
+			kill_all_process(philos);
 			close_semaphores(data);
 			return (0);
 		}
