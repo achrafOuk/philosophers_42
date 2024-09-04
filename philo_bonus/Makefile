@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+         #
+#    By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/08/25 10:54:32 by aoukouho          #+#    #+#              #
-#    Updated: 2024/09/03 18:18:42 by aoukouho         ###   ########.fr        #
+#    Created: 2024/09/04 17:34:05 by aoukouho          #+#    #+#              #
+#    Updated: 2024/09/04 17:34:07 by aoukouho         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
