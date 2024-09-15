@@ -12,11 +12,15 @@
 
 #include "philosophers.h"
 
-void	ft_usleep(long usec)
+void	ft_usleep(t_data	*data, long usec)
 {
 	struct timeval	start;
 
 	gettimeofday(&start, NULL);
 	while (get_current_time(start) < usec)
+	{
+		if (get_sim_state(data))
+			break ;
 		usleep(100);
+	}
 }

@@ -30,7 +30,7 @@ int	eating(t_philosopher *philo)
 	philo->number_of_meals++;
 	pthread_mutex_unlock(&philo->meal_count_lock);
 	print_action(philo, EAT);
-	ft_usleep(data->time_to_eat);
+	ft_usleep(data, data->time_to_eat);
 	pthread_mutex_unlock(philo->right_fork_lock);
 	pthread_mutex_unlock(philo->left_fork_lock);
 	return (0);
@@ -44,7 +44,7 @@ int	sleeping(t_philosopher *philo)
 	if (get_sim_state(data))
 		return (1);
 	print_action(philo, SLEEP);
-	ft_usleep(data->time_to_sleep);
+	ft_usleep(data, data->time_to_sleep);
 	return (0);
 }
 
@@ -65,7 +65,7 @@ void	*routine(void *arg)
 
 	philo = (t_philosopher *)arg;
 	if (philo->philo_index % 2 == 0)
-		ft_usleep(philo->data->time_to_eat);
+		ft_usleep(philo->data, philo->data->time_to_eat);
 	while (1)
 	{
 		if (eating(philo) || sleeping(philo) || thinking(philo))

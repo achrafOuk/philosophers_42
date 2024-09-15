@@ -86,7 +86,7 @@ int			join_philos(t_philosopher *philos, int philos_counter);
 void		*routine(void *arg);
 long long	get_current_time(struct timeval start);
 void		print_action(t_philosopher *philo, t_action action);
-void		ft_usleep(long usec);
+void		ft_usleep(t_data	*data, long usec);
 void		set_forks(t_philosopher *philo);
 int			get_sim_state(t_data *data);
 void		*monitor(void *data);
