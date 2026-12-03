@@ -64,7 +64,6 @@ Available Makefile rules in both directories are:
 
 ```text
 make / make all    Compile the executable
-make / make all    Compile the executable bonus part
 make clean         Remove object files
 make fclean        Remove object files and the executable
 make re            Rebuild from scratch
