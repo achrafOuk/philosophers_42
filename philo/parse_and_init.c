@@ -31,7 +31,10 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 		ft_error(USAGE);
 		return (ERROR);
 	}
+	
 	if (is_valid_input(argv[1], &data->number_of_philos, 0) == FALSE)
+		return (ERROR);
+	if (data->number_of_philos < 0)
 		return (ERROR);
 	if (is_valid_input(argv[2], &data->time_to_die, 0) == FALSE)
 		return (ERROR);

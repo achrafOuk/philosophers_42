@@ -33,6 +33,8 @@ int	parser_and_init(int argc, char **argv, t_data *data)
 	}
 	if (!is_valid_input(argv[1], PHILOS_NUMBER, &data->number_of_philos, 0))
 		return (ERROR);
+	if (data->number_of_philos < 0)
+		return (ERROR);
 	if (data->number_of_philos >= 2000)
 		return (ft_error(PHILO_LIMIT), ERROR);
 	if (!is_valid_input(argv[2], DIE_TIME, &data->time_to_die, 0))
